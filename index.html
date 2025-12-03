@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo Dev: POO, Arrays, Ordenação e CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-code"></i> Resumo Dev</h1>
+            <p class="subtitle">Um guia completo sobre Programação Orientada a Objetos, Arrays, Algoritmos de Ordenação e CRUD com Node/Express.</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#poo" class="nav-link" data-section="poo">
+                        <i class="fas fa-object-group"></i> POO
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#arrays" class="nav-link" data-section="arrays">
+                        <i class="fas fa-list"></i> Arrays
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#ordenacao" class="nav-link" data-section="ordenacao">
+                        <i class="fas fa-sort-amount-down"></i> Ordenação
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#crud" class="nav-link" data-section="crud">
+                        <i class="fas fa-database"></i> CRUD
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#flashcards" class="nav-link" data-section="flashcards">
+                        <i class="fas fa-id-card"></i> Flashcards
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Seção POO -->
+        <section id="poo" class="section active">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-object-group"></i>
+                </div>
+                <h2 class="section-title">Programação Orientada a Objetos</h2>
+            </div>
+            
+            <p class="section-description">POO é um paradigma de programação baseado no conceito de "objetos", que podem conter dados na forma de campos (propriedades) e códigos na forma de procedimentos (métodos).</p>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-shapes"></i> Classe vs Objeto</h3>
+                    <div class="card-content">
+                        <p><strong>Classe:</strong> Modelo, molde, blueprint para criar objetos.</p>
+                        <p><strong>Objeto:</strong> Instância real criada a partir da classe.</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Pessoa</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(nome, idade) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.nome = nome;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.idade = idade;<br>
+                            &nbsp;&nbsp;}<br>
+                            }<br><br>
+                            <span class="comment">// Objeto = instância</span><br>
+                            <span class="keyword">const</span> p1 = <span class="keyword">new</span> <span class="function">Pessoa</span>(<span class="string">"Maria"</span>, 25);<br>
+                            <span class="keyword">const</span> p2 = <span class="keyword">new</span> <span class="function">Pessoa</span>(<span class="string">"João"</span>, 30);
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cogs"></i> Método vs Propriedade</h3>
+                    <div class="card-content">
+                        <p><strong>Propriedade:</strong> Dados do objeto (atributos).</p>
+                        <p><strong>Método:</strong> Funções dentro do objeto (comportamentos).</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Carro</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(marca) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.marca = marca;   <span class="comment">// PROPRIEDADE</span><br>
+                            &nbsp;&nbsp;}<br><br>
+                            &nbsp;&nbsp;<span class="function">buzinar</span>() {             <span class="comment">// MÉTODO</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Biiii!"</span>;<br>
+                            &nbsp;&nbsp;}<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-hammer"></i> Constructor</h3>
+                    <div class="card-content">
+                        <p>Executa automaticamente ao criar o objeto. Usado para inicializar propriedades.</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Produto</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(nome, preco) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="function">log</span>(<span class="string">"Executou o constructor!"</span>);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.nome = nome;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.preco = preco;<br>
+                            &nbsp;&nbsp;}<br>
+                            }<br><br>
+                            <span class="keyword">const</span> p = <span class="keyword">new</span> <span class="function">Produto</span>(<span class="string">"Mouse"</span>, 50);
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-lock"></i> Encapsulamento</h3>
+                    <div class="card-content">
+                        <p>Protege dados internos usando atributos privados e métodos getters/setters para controle e validação.</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Pessoa</span> {<br>
+                            &nbsp;&nbsp;#idade;          <span class="comment">// atributo privado</span><br><br>
+                            &nbsp;&nbsp;<span class="keyword">set</span> <span class="function">idade</span>(valor) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> (valor >= 0) <span class="keyword">this</span>.#idade = valor;<br>
+                            &nbsp;&nbsp;}<br><br>
+                            &nbsp;&nbsp;<span class="keyword">get</span> <span class="function">idade</span>() {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="keyword">this</span>.#idade;<br>
+                            &nbsp;&nbsp;}<br>
+                            }<br><br>
+                            <span class="keyword">const</span> p = <span class="keyword">new</span> <span class="function">Pessoa</span>();<br>
+                            p.idade = -10;  <span class="comment">// NÃO altera (validação no setter)</span><br>
+                            console.<span class="function">log</span>(p.idade); <span class="comment">// undefined</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-sitemap"></i> Herança</h3>
+                    <div class="card-content">
+                        <p>Classe filha herda atributos e métodos da classe pai usando <code>extends</code> e <code>super()</code>.</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Animal</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(nome) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.nome = nome;<br>
+                            &nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;<span class="function">falar</span>() {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Som genérico"</span>;<br>
+                            &nbsp;&nbsp;}<br>
+                            }<br><br>
+                            <span class="keyword">class</span> <span class="function">Cachorro</span> <span class="keyword">extends</span> <span class="function">Animal</span> {<br>
+                            &nbsp;&nbsp;<span class="function">falar</span>() { <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Au au"</span>;  <span class="comment">// POLIMORFISMO (sobrescrita)</span><br>
+                            &nbsp;&nbsp;}<br>
+                            }<br><br>
+                            <span class="keyword">const</span> c = <span class="keyword">new</span> <span class="function">Cachorro</span>(<span class="string">"Rex"</span>);<br>
+                            console.<span class="function">log</span>(c.<span class="function">falar</span>()); <span class="comment">// Au au</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-exchange-alt"></i> Polimorfismo</h3>
+                    <div class="card-content">
+                        <p>Mesmo método, comportamentos diferentes em classes diferentes (sobrescrita de métodos).</p>
+                        <div class="code-block">
+                            <span class="keyword">class</span> <span class="function">Forma</span> {<br>
+                            &nbsp;&nbsp;<span class="function">calcularArea</span>() { <span class="keyword">return</span> 0; }<br>
+                            }<br><br>
+                            <span class="keyword">class</span> <span class="function">Quadrado</span> <span class="keyword">extends</span> <span class="function">Forma</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(lado) { <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">super</span>(); <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.lado = lado; <br>
+                            &nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;<span class="function">calcularArea</span>() { <span class="keyword">return</span> <span class="keyword">this</span>.lado ** 2; }<br>
+                            }<br><br>
+                            <span class="keyword">class</span> <span class="function">Circulo</span> <span class="keyword">extends</span> <span class="function">Forma</span> {<br>
+                            &nbsp;&nbsp;<span class="function">constructor</span>(raio) { <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">super</span>(); <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.raio = raio; <br>
+                            &nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;<span class="function">calcularArea</span>() { <span class="keyword">return</span> Math.PI * (<span class="keyword">this</span>.raio ** 2); }<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Arrays -->
+        <section id="arrays" class="section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <h2 class="section-title">Métodos de Arrays</h2>
+            </div>
+            
+            <p class="section-description">Arrays são estruturas de dados fundamentais em JavaScript. Conhecer seus métodos é essencial para manipulação eficiente de coleções de dados.</p>
+            
+            <div class="example-container">
+                <h3 class="example-title"><i class="fas fa-table"></i> Resumo dos Métodos de Array</h3>
+                <table class="method-table">
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>O que faz</th>
+                            <th>Altera o array?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>push()</code></td>
+                            <td>Adiciona elemento no final</td>
+                            <td class="yes">Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>pop()</code></td>
+                            <td>Remove elemento do final</td>
+                            <td class="yes">Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>shift()</code></td>
+                            <td>Remove elemento do início</td>
+                            <td class="yes">Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>unshift()</code></td>
+                            <td>Adiciona elemento no início</td>
+                            <td class="yes">Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>map()</code></td>
+                            <td>Transforma cada elemento</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>filter()</code></td>
+                            <td>Filtra elementos</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>reduce()</code></td>
+                            <td>Reduz array a 1 valor</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>find()</code></td>
+                            <td>Retorna o primeiro valor encontrado</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>includes()</code></td>
+                            <td>Retorna true/false se existe</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>indexOf()</code></td>
+                            <td>Retorna o índice do item</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>slice()</code></td>
+                            <td>Retorna cópia de parte do array</td>
+                            <td class="no">Não</td>
+                        </tr>
+                        <tr>
+                            <td><code>splice()</code></td>
+                            <td>Remove/insere elementos</td>
+                            <td class="yes">Sim</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-arrows-alt-v"></i> push() vs unshift()</h3>
+                    <div class="card-content">
+                        <p><code>push()</code> adiciona ao final, <code>unshift()</code> adiciona ao início.</p>
+                        <div class="code-block">
+                            <span class="keyword">const</span> arr = [2, 3];<br>
+                            arr.<span class="function">push</span>(4);     <span class="comment">// [2, 3, 4]</span><br>
+                            arr.<span class="function">unshift</span>(1);  <span class="comment">// [1, 2, 3, 4]</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-compress-arrows-alt"></i> pop() vs shift()</h3>
+                    <div class="card-content">
+                        <p><code>pop()</code> remove do final, <code>shift()</code> remove do início.</p>
+                        <div class="code-block">
+                            <span class="keyword">const</span> arr = [1, 2, 3, 4];<br>
+                            arr.<span class="function">pop</span>();   <span class="comment">// remove 4 → [1, 2, 3]</span><br>
+                            arr.<span class="function">shift</span>(); <span class="comment">// remove 1 → [2, 3]</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-map"></i> map()</h3>
+                    <div class="card-content">
+                        <p>Transforma cada elemento do array e retorna um novo array.</p>
+                        <div class="code-block">
+                            [1, 2, 3].<span class="function">map</span>(x => x * 2); <span class="comment">// [2, 4, 6]</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-filter"></i> filter()</h3>
+                    <div class="card-content">
+                        <p>Filtra elementos baseados em uma condição e retorna um novo array.</p>
+                        <div class="code-block">
+                            [1, 2, 3, 4].<span class="function">filter</span>(x => x % 2 === 0); <span class="comment">// [2, 4]</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-calculator"></i> reduce()</h3>
+                    <div class="card-content">
+                        <p>Reduz o array a um único valor (soma, média, etc).</p>
+                        <div class="code-block">
+                            [1, 2, 3].<span class="function">reduce</span>((soma, atual) => soma + atual, 0); <span class="comment">// 6</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-search"></i> find(), includes(), indexOf()</h3>
+                    <div class="card-content">
+                        <p><code>find()</code>: retorna o valor encontrado<br>
+                           <code>includes()</code>: retorna boolean<br>
+                           <code>indexOf()</code>: retorna o índice</p>
+                        <div class="code-block">
+                            [10, 20, 30].<span class="function">find</span>(x => x > 15)    <span class="comment">// 20</span><br>
+                            [10, 20, 30].<span class="function">includes</span>(20)       <span class="comment">// true</span><br>
+                            [10, 20, 30].<span class="function">indexOf</span>(30)        <span class="comment">// 2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cut"></i> slice() vs splice()</h3>
+                    <div class="card-content">
+                        <p><code>slice()</code>: NÃO altera o array, retorna cópia<br>
+                           <code>splice()</code>: ALTERA o array original</p>
+                        <div class="code-block">
+                            <span class="keyword">const</span> arr = [10, 20, 30, 40];<br>
+                            arr.<span class="function">slice</span>(1, 3); <span class="comment">// [20, 30] (não inclui o último)</span><br>
+                            <span class="comment">// arr continua [10, 20, 30, 40]</span><br><br>
+                            arr.<span class="function">splice</span>(1, 2); <span class="comment">// remove 20 e 30 → arr vira [10, 40]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Ordenação -->
+        <section id="ordenacao" class="section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-sort-amount-down"></i>
+                </div>
+                <h2 class="section-title">Algoritmos de Ordenação</h2>
+            </div>
+            
+            <p class="section-description">Algoritmos de ordenação organizam elementos em uma sequência específica (crescente ou decrescente). A escolha do algoritmo adequado impacta diretamente na performance.</p>
+            
+            <div class="content-grid">
+                <div class="sort-algorithm">
+                    <h3 class="sort-title"><i class="fas fa-bubbles"></i> Bubble Sort</h3>
+                    <p><strong>Complexidade:</strong> O(n²)</p>
+                    <p><strong>Como funciona:</strong> Compara e troca elementos adjacentes repetidamente até que o array esteja ordenado.</p>
+                    <p><strong>Vantagens:</strong> Simples de implementar.</p>
+                    <p><strong>Desvantagens:</strong> Lento para grandes conjuntos de dados.</p>
+                </div>
+                
+                <div class="sort-algorithm">
+                    <h3 class="sort-title"><i class="fas fa-bolt"></i> Quick Sort</h3>
+                    <p><strong>Complexidade:</strong> O(n log n) na média</p>
+                    <p><strong>Como funciona:</strong> Divide e conquista. Escolhe um pivô e particiona o array em elementos menores e maiores que o pivô.</p>
+                    <p><strong>Vantagens:</strong> Rápido na prática.</p>
+                    <p><strong>Desvantagens:</strong> Pior caso O(n²) se o pivô for mal escolhido.</p>
+                </div>
+                
+                <div class="sort-algorithm">
+                    <h3 class="sort-title"><i class="fas fa-search"></i> Selection Sort</h3>
+                    <p><strong>Complexidade:</strong> O(n²)</p>
+                    <p><strong>Como funciona:</strong> Encontra o menor elemento e troca com a primeira posição, depois o segundo menor com a segunda posição, e assim por diante.</p>
+                    <p><strong>Vantagens:</strong> Simples, desempenho melhor que Bubble Sort em alguns casos.</p>
+                    <p><strong>Desvantagens:</strong> Ineficiente para grandes listas.</p>
+                </div>
+                
+                <div class="sort-algorithm">
+                    <h3 class="sort-title"><i class="fas fa-insert"></i> Insertion Sort</h3>
+                    <p><strong>Complexidade:</strong> O(n²)</p>
+                    <p><strong>Como funciona:</strong> Constrói a ordenação final um item de cada vez, inserindo cada elemento na posição correta.</p>
+                    <p><strong>Vantagens:</strong> Eficiente para conjuntos pequenos ou parcialmente ordenados.</p>
+                    <p><strong>Desvantagens:</strong> Ineficiente para grandes listas.</p>
+                </div>
+                
+                <div class="sort-algorithm">
+                    <h3 class="sort-title"><i class="fas fa-merge"></i> Merge Sort</h3>
+                    <p><strong>Complexidade:</strong> O(n log n)</p>
+                    <p><strong>Como funciona:</strong> Divide o array ao meio recursivamente até ter elementos individuais, depois mescla as metades ordenando-as.</p>
+                    <p><strong>Vantagens:</strong> Desempenho consistente O(n log n).</p>
+                    <p><strong>Desvantagens:</strong> Requer espaço de memória adicional.</p>
+                </div>
+            </div>
+            
+            <div class="example-container">
+                <h3 class="example-title"><i class="fas fa-chart-bar"></i> Comparação de Desempenho</h3>
+                <p>Em ordem de eficiência (do mais rápido ao mais lento para grandes conjuntos):</p>
+                <ol>
+                    <li><strong>Quick Sort</strong> e <strong>Merge Sort</strong> (O(n log n)) - Mais eficientes</li>
+                    <li><strong>Insertion Sort</strong> (O(n²)) - Bom para pequenos conjuntos</li>
+                    <li><strong>Selection Sort</strong> (O(n²))</li>
+                    <li><strong>Bubble Sort</strong> (O(n²)) - Menos eficiente</li>
+                </ol>
+            </div>
+        </section>
+        
+        <!-- Seção CRUD -->
+        <section id="crud" class="section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h2 class="section-title">CRUD com Node.js/Express</h2>
+            </div>
+            
+            <p class="section-description">CRUD (Create, Read, Update, Delete) são as quatro operações básicas em bancos de dados. Em APIs RESTful, cada operação corresponde a um método HTTP específico.</p>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-search"></i> GET - Buscar</h3>
+                    <div class="card-content">
+                        <p>Recupera dados do servidor. Não deve alterar o estado do servidor.</p>
+                        <div class="code-block">
+                            app.<span class="function">get</span>(<span class="string">"/produtos"</span>, (req, res) => {<br>
+                            &nbsp;&nbsp;<span class="comment">// Lógica para buscar produtos</span><br>
+                            &nbsp;&nbsp;res.<span class="function">json</span>(produtos);<br>
+                            });
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-plus-circle"></i> POST - Criar</h3>
+                    <div class="card-content">
+                        <p>Cria um novo recurso no servidor.</p>
+                        <div class="code-block">
+                            app.<span class="function">post</span>(<span class="string">"/produtos"</span>, (req, res) => {<br>
+                            &nbsp;&nbsp;<span class="keyword">const</span> novoProduto = req.body;<br>
+                            &nbsp;&nbsp;<span class="comment">// Lógica para adicionar produto</span><br>
+                            &nbsp;&nbsp;res.<span class="function">status</span>(201).<span class="function">json</span>(novoProduto);<br>
+                            });
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-edit"></i> PUT - Atualizar</h3>
+                    <div class="card-content">
+                        <p>Atualiza um recurso existente no servidor.</p>
+                        <div class="code-block">
+                            app.<span class="function">put</span>(<span class="string">"/produtos/:id"</span>, (req, res) => {<br>
+                            &nbsp;&nbsp;<span class="keyword">const</span> id = req.params.id;<br>
+                            &nbsp;&nbsp;<span class="keyword">const</span> dados = req.body;<br>
+                            &nbsp;&nbsp;<span class="comment">// Lógica para atualizar produto</span><br>
+                            &nbsp;&nbsp;res.<span class="function">json</span>(produtoAtualizado);<br>
+                            });
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-trash"></i> DELETE - Remover</h3>
+                    <div class="card-content">
+                        <p>Remove um recurso do servidor.</p>
+                        <div class="code-block">
+                            app.<span class="function">delete</span>(<span class="string">"/produtos/:id"</span>, (req, res) => {<br>
+                            &nbsp;&nbsp;<span class="keyword">const</span> id = req.params.id;<br>
+                            &nbsp;&nbsp;<span class="comment">// Lógica para remover produto</span><br>
+                            &nbsp;&nbsp;res.<span class="function">status</span>(204).<span class="function">send</span>();<br>
+                            });
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-container">
+                <h3 class="example-title"><i class="fas fa-exchange-alt"></i> req.params vs req.body</h3>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3 class="card-title">req.params</h3>
+                        <div class="card-content">
+                            <p>Dados da URL (parâmetros de rota).</p>
+                            <div class="code-block">
+                                <span class="comment">// Rota: /produtos/5</span><br>
+                                req.params.id  <span class="comment">// 5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title">req.body</h3>
+                        <div class="card-content">
+                            <p>Dados enviados no corpo da requisição (POST/PUT).</p>
+                            <div class="code-block">
+                                <span class="comment">// Corpo da requisição: { "nome": "Mouse", "preco": 50 }</span><br>
+                                req.body.nome <span class="comment">// "Mouse"</span><br>
+                                req.body.preco <span class="comment">// 50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-container">
+                <h3 class="example-title"><i class="fas fa-code"></i> Códigos de Status HTTP</h3>
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-content">
+                            <p><span class="status-code status-200">200</span> OK - Requisição bem-sucedida</p>
+                            <p><span class="status-code status-201">201</span> Criado - Recurso criado com sucesso</p>
+                            <p><span class="status-code status-400">400</span> Erro do Cliente - Requisição inválida</p>
+                            <p><span class="status-code status-404">404</span> Não Encontrado - Recurso não existe</p>
+                            <p><span class="status-code status-500">500</span> Erro do Servidor - Problema no servidor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Flashcards -->
+        <section id="flashcards" class="section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h2 class="section-title">Flashcards de Revisão</h2>
+            </div>
+            
+            <p class="section-description">Clique em cada cartão para virar e testar seu conhecimento. Use esses flashcards para revisar os conceitos principais.</p>
+            
+            <div class="flashcards-container">
+                <!-- Flashcards POO -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">O que é uma Classe?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">Modelo/molde para criar objetos. Define propriedades e métodos que os objetos terão.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">O que é um Objeto?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">Instância real criada a partir de uma classe. Possui estado (propriedades) e comportamento (métodos).</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">O que é Encapsulamento?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">Proteção de dados usando atributos privados e métodos getters/setters para controle e validação.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flashcards Arrays -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">Qual a diferença entre map() e filter()?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">map() transforma cada elemento e retorna novo array. filter() filtra elementos baseado em condição e retorna novo array.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">Qual método altera o array original?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">push(), pop(), shift(), unshift(), splice() alteram o array original. map(), filter(), slice() não alteram.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flashcards Ordenação -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">Qual algoritmo tem complexidade O(n log n)?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">Quick Sort e Merge Sort têm complexidade O(n log n) na média, sendo mais eficientes para grandes conjuntos.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flashcards CRUD -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">Qual método HTTP para criar um recurso?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">POST é usado para criar um novo recurso no servidor. Retorna status 201 (Criado) em caso de sucesso.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">req.params vs req.body?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">req.params contém dados da URL (parâmetros de rota). req.body contém dados do corpo da requisição (POST/PUT).</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-question">Qual status para "Não Encontrado"?</div>
+                            <div class="flip-icon">Clique para virar</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-answer">404 - Not Found. Indica que o recurso solicitado não foi encontrado no servidor.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script src="./Script.js">
+        </script>
+        
+        <footer>
+            <p>Resumo Dev - POO, Arrays, Ordenação e CRUD</p>
+        </footer>
+    </div>
+</body>
+</html>
